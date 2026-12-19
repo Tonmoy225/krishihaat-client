@@ -1,58 +1,75 @@
+import { notFound } from 'next/navigation';
 import Container from '@/components/ui/Container';
-import SectionTitle from '@/components/ui/SectionTitle';
-import EmptyState from '@/components/ui/EmptyState';
-import BatchCard from '@/components/batch/BatchCard';
-import BatchFilters from '@/components/batch/BatchFilters';
-import Pagination from '@/components/batch/Pagination';
+import PreOrderSection from '@/components/batch/PreOrderSection';
 import { apiFetch } from '@/lib/api';
+import { formatDate, formatBDT } from '@/lib/format';
 
-const one = (v) => (Array.isArray(v) ? v[0] : v) || '';
+export default async function BatchDetailsPage({ params }) {
+  const { id } = await params;
 
-export default async function BatchesPage({ searchParams }) {
-  const sp = await searchParams;
-  const current = {
-    search: one(sp.search),
-    category: one(sp.category),
-    district: one(sp.district),
-    sort: one(sp.sort),
-  };
-  const page = Math.max(1, Number(one(sp.page)) || 1);
-
-  const query = new URLSearchParams({ limit: '9', page: String(page) });
-  Object.entries(current).forEach(([key, value]) => {
-    if (value) query.set(key, value);
-  });
-
-  let data = { batches: [], total: 0, totalPages: 0 };
-  let failed = false;
+  let batch;
   try {
-    data = await apiFetch(`/batches?${query.toString()}`);
+    batch = await apiFetch(`/batches/${id}`);
   } catch (err) {
-    failed = true;
+    if (err.status === 404) notFound();
+    throw err;
   }
 
-  const params = Object.fromEntries(Object.entries(current).filter(([, v]) => v));
+  const sold = batch.totalKg - batch.availableKg;
+  const percent = Math.round((sold / batch.totalKg) * 100);
+
+  const facts = [
+    { label: 'District', value: batch.district },
+    { label: 'Harvest Date', value: formatDate(batch.harvestDate) },
+    { label: 'Price per kg', value: formatBDT(batch.pricePerKg) },
+    { label: 'Minimum Order', value: `${batch.minOrderKg} kg` },
+    { label: 'Delivery Charge', value: formatBDT(batch.deliveryCharge) },
+    { label: 'Status', value: batch.status },
+  ];
 
   return (
     <Container className='py-12'>
-      <SectionTitle title='Harvest Batches' subtitle='Pre-order fresh produce straight from verified farmers.' />
-      <BatchFilters current={current} />
+      <div className='grid gap-10 lg:grid-cols-2'>
+        <img src={batch.image} alt={batch.title} className='h-80 w-full rounded-xl object-cover lg:h-full lg:max-h-130' />
 
-      {failed ? (
-        <EmptyState title='Could not load batches' text='Please try again in a moment.' />
-      ) : data.batches.length === 0 ? (
-        <EmptyState title='No batches found' text='Try a different search or clear the filters.' />
-      ) : (
-        <>
-          <p className='mb-4 text-sm text-muted'>{data.total} batches found</p>
-          <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
-            {data.batches.map((b, i) => (
-              <BatchCard key={b._id} batch={b} index={i} />
+        <div>
+          <div className='flex flex-wrap gap-2'>
+            <span className='rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white'>{batch.cropName}</span>
+            <span className='rounded-full bg-primary-light px-3 py-1 text-xs font-semibold text-primary'>{batch.category}</span>
+          </div>
+          <h1 className='mt-4 text-3xl font-bold text-ink'>{batch.title}</h1>
+          <p className='mt-3 text-muted'>{batch.description}</p>
+
+          <div className='mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3'>
+            {facts.map((f) => (
+              <div key={f.label} className='rounded-lg border border-line bg-surface p-3'>
+                <p className='text-xs text-muted'>{f.label}</p>
+                <p className='mt-1 text-sm font-semibold capitalize text-ink'>{f.value}</p>
+              </div>
             ))}
           </div>
-          <Pagination page={data.page} totalPages={data.totalPages} params={params} />
-        </>
-      )}
+
+          <div className='mt-6'>
+            <div className='flex justify-between text-sm'>
+              <span className='font-medium text-ink'>{batch.availableKg} kg available of {batch.totalKg} kg</span>
+              <span className='text-muted'>{percent}% booked</span>
+            </div>
+            <div className='mt-2 h-3 overflow-hidden rounded-full bg-line'>
+              <div className='h-full rounded-full bg-primary' style={{ width: `${percent}%` }} />
+            </div>
+          </div>
+
+          <div className='mt-6 rounded-lg border border-line bg-surface p-4'>
+            <p className='text-xs text-muted'>Sold by</p>
+            <p className='font-semibold text-ink'>{batch.farmName}</p>
+            <p className='text-sm text-muted'>{batch.operatorName} · {batch.district}</p>
+          </div>
+
+          <div className='mt-6'>
+            <PreOrderSection batch={batch} />
+          </div>
+        </div>
+      </div>
     </Container>
   );
 }
