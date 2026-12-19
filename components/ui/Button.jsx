@@ -5,6 +5,7 @@ const variants = {
   outline: 'border border-primary text-primary hover:bg-primary-light',
   accent: 'bg-accent text-ink hover:brightness-95',
   danger: 'bg-red-600 text-white hover:bg-red-700',
+  light: 'bg-white text-primary hover:bg-primary-light',
 };
 
 export default function Button({ href, variant = 'primary', className = '', children, ...props }) {
