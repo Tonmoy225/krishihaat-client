@@ -12,6 +12,10 @@ const styles = {
   VALID: 'bg-green-100 text-green-700',
   FAILED: 'bg-red-100 text-red-700',
   CANCELLED: 'bg-gray-100 text-gray-700',
+    active: 'bg-green-100 text-green-700',
+  inactive: 'bg-gray-100 text-gray-700',
+  verified: 'bg-green-100 text-green-700',
+  unverified: 'bg-amber-100 text-amber-700',
 };
 
 const labels = { refund_pending: 'Refund Pending' };
