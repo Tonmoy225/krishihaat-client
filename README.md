@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# KrishiHaat
 
-## Getting Started
+Farm-to-Home Harvest Pre-Order Platform (Client).
 
-First, run the development server:
+## Purpose
+Verified farmer groups (operators) post upcoming harvest batches. Buyers pre-order kg and pay online with SSLCommerz. The admin manages crops, verifies operators and watches analytics.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Live URL
+- Client: https://krishihaat-client-vert.vercel.app/
+- Server: https://krishihaat-server-omega.vercel.app/
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Test Accounts (password for all: KrishiHaat@123)
+| Role | Email | Pass
+|---|---|
+| Admin | itonmoy92@gmail.com | Tonmoy121
+| Operator (verified) | barind@krishihaat.demo |
+| User | buyer1@krishihaat.demo |
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Key Features
+- Role-based auth (User, Operator, Admin) with BetterAuth, Google login and JWT
+- Harvest batches with server-side search, filter, sort and pagination
+- Pre-order with live price summary and SSLCommerz payment (sandbox)
+- Operator dashboard: add, edit, delete batches, status flow, buyer list, stats
+- Admin dashboard: analytics chart, crops CRUD, operator verification, all batches and transactions
+- User dashboard: orders, payment history
+- AI Harvest Assistant (Google Gemini): buyers ask questions and get recommendations from the real open batches
+- Profile update with ImgBB photo upload, loading states, 404 page, toasts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## AI Feature
+The Harvest Assistant chatbot (/ai-assistant) is for buyers. The client calls the server's POST /api/ai/chat. The server sends the chat plus the current open batches and crops to Gemini with a system instruction. The Gemini key stays on the server.
 
-## Learn More
+## Tech and npm Packages
+Next.js (App Router), React, Tailwind CSS, framer-motion, react-icons, sonner, recharts, better-auth, mongodb
 
-To learn more about Next.js, take a look at the following resources:
+## Environment Variables (.env.local)
+NEXT_PUBLIC_API_URL, MONGODB_URI, BETTER_AUTH_SECRET, BETTER_AUTH_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, NEXT_PUBLIC_IMGBB_KEY
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Run Locally
+npm install, then npm run dev
