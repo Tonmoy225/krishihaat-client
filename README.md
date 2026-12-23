@@ -9,12 +9,12 @@ Verified farmer groups (operators) post upcoming harvest batches. Buyers pre-ord
 - Client: https://krishihaat-client-vert.vercel.app/
 - Server: https://krishihaat-server-omega.vercel.app/
 
-## Test Accounts (password for all: KrishiHaat@123)
-| Role | Email | Pass
+## Test Accounts (password for all:  Tonmoy121) OR  some demo account pass: KrishiHaat@123 
+| Role | Email | Pass |
 |---|---|
-| Admin | itonmoy92@gmail.com | Tonmoy121
-| Operator (verified) | barind@krishihaat.demo |
-| User | buyer1@krishihaat.demo |
+| Admin | itonmoy92@gmail.com |Tonmoy121 |
+| Operator (verified) | barind1@krishihaat.demo |Tonmoy121 |
+| User | buyer01@krishihaat.demo |Tonmoy121 |
 
 ## Key Features
 - Role-based auth (User, Operator, Admin) with BetterAuth, Google login and JWT
