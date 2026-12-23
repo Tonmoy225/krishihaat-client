@@ -6,16 +6,29 @@ Farm-to-Home Harvest Pre-Order Platform (Client).
 Verified farmer groups (operators) post upcoming harvest batches. Buyers pre-order kg and pay online with SSLCommerz. The admin manages crops, verifies operators and watches analytics.
 
 ## Live URL
+
 - Client: https://krishihaat-client-vert.vercel.app/
 - Server: https://krishihaat-server-omega.vercel.app/
 
-## Test Accounts (password for all:  Tonmoy121) OR  some demo account pass: KrishiHaat@123 
-| Role | Email | Pass |
-|---|---|
-| Admin | itonmoy92@gmail.com |Tonmoy121 |
-| Operator (verified) | barind1@krishihaat.demo |Tonmoy121 |
-| User | buyer01@krishihaat.demo |Tonmoy121 |
+## Test Accounts
 
+### Main accounts
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | itonmoy92@gmail.com | Tonmoy121 |
+| Operator (verified) | barind1@krishihaat.demo | Tonmoy121 |
+| User | buyer01@krishihaat.demo | Tonmoy121 |
+
+### Demo accounts
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@krishihaat.demo | KrishiHaat@123 |
+| Operator (verified) | barind@krishihaat.demo | KrishiHaat@123 |
+| Operator (verified) | sundarban@krishihaat.demo | KrishiHaat@123 |
+| User | buyer1@krishihaat.demo | KrishiHaat@123 |
+| User | buyer2@krishihaat.demo | KrishiHaat@123 |
 ## Key Features
 - Role-based auth (User, Operator, Admin) with BetterAuth, Google login and JWT
 - Harvest batches with server-side search, filter, sort and pagination
