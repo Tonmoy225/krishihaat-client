@@ -9,6 +9,8 @@ import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 import FormField, { inputClass } from '@/components/ui/FormField';
 
+import PasswordInput from '@/components/ui/PasswordInput';
+
 export default function RegisterPage() {
   const router = useRouter();
   const { data: session } = authClient.useSession();
@@ -64,7 +66,7 @@ export default function RegisterPage() {
             <input name='email' type='email' value={form.email} onChange={change} className={inputClass} />
           </FormField>
           <FormField label='Password' error={errors.password}>
-            <input name='password' type='password' value={form.password} onChange={change} className={inputClass} />
+            <PasswordInput name='password' value={form.password} onChange={change} />
           </FormField>
           <FormField label='Phone' error={errors.phone}>
             <input name='phone' value={form.phone} onChange={change} className={inputClass} />

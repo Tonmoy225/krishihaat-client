@@ -8,6 +8,7 @@ import { authClient } from '@/lib/auth-client';
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 import FormField, { inputClass } from '@/components/ui/FormField';
+import PasswordInput from '@/components/ui/PasswordInput';
 
 function getRedirect() {
   const redirect = new URLSearchParams(window.location.search).get('redirect');
@@ -58,7 +59,7 @@ export default function LoginPage() {
             <input name='email' type='email' value={form.email} onChange={change} className={inputClass} />
           </FormField>
           <FormField label='Password' error={errors.password}>
-            <input name='password' type='password' value={form.password} onChange={change} className={inputClass} />
+            <PasswordInput name='password' value={form.password} onChange={change} />
           </FormField>
           <Button type='submit' className='w-full' disabled={loading}>
             {loading ? 'Logging in...' : 'Login'}
